@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shizen — A moda que nasce do Sol</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta name="description" content="Shizen — moda sustentável e minimalista. Peças pensadas para bem-estar, conforto e conexão com a natureza."/>
+  <style>
+    :root{
+      --bg: #f6f7f3;
+      --card: #ffffff;
+      --text: #1e2b24;
+      --muted: #6b7a6f;
+      --accent: #b9d7c7; /* verde suave */
+      --accent-2: #f6d9a6; /* tom de sol */
+      --radius: 14px;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial;
+      background:linear-gradient(180deg,var(--bg),#fff);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }/* LAYOUT */
+.wrap{max-width:1200px;margin:2rem auto;padding:1rem}
+
+header.top{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;
+}
+.brand{display:flex;align-items:center;gap:0.75rem}
+.logo{
+  width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent-2),var(--accent));display:flex;align-items:center;justify-content:center;color:#2b3a2f;font-weight:700;font-size:1.2rem;box-shadow:0 6px 18px rgba(43,58,47,0.08)
+}
+h1.title{font-size:1.4rem;margin:0}
+p.subtitle{margin:0;font-size:0.9rem;color:var(--muted)}
+
+nav.actions{display:flex;align-items:center;gap:0.5rem}
+.btn{background:var(--card);border:0;padding:0.55rem 0.9rem;border-radius:10px;box-shadow:0 6px 18px rgba(16,24,10,0.04);cursor:pointer}
+.btn.ghost{background:transparent}
+.icon{font-size:1rem;color:var(--text)}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:center;margin:1.25rem 0}
+.hero-card{background:var(--card);padding:2rem;border-radius:var(--radius);box-shadow:0 10px 30px rgba(16,24,10,0.06)}
+.hero h2{margin:0 0 0.5rem;font-size:1.8rem}
+.hero p.lead{margin:0 0 1rem;color:var(--muted)}
+.cta-row{display:flex;gap:0.6rem}
+.cta{padding:0.8rem 1rem;border-radius:10px;border:0;cursor:pointer}
+.cta.primary{background:linear-gradient(90deg,var(--accent),#dff0e3)}
+.cta.secondary{background:transparent;border:1px solid rgba(43,58,47,0.08)}
+
+/* Filters */
+.controls{display:flex;gap:1rem;align-items:center;margin:1rem 0}
+.search{flex:1;display:flex;background:var(--card);padding:0.5rem;border-radius:10px;align-items:center;gap:0.5rem}
+.search input{border:0;outline:none;background:transparent;padding:0.5rem;width:100%}
+.select{background:var(--card);padding:0.5rem;border-radius:10px}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem}
+.product{
+  background:linear-gradient(180deg, rgba(255,255,255,0.9), var(--card));border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(16,24,10,0.05);transition:transform .18s ease, box-shadow .18s ease;
+  display:flex;flex-direction:column;
+}
+.product:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(16,24,10,0.08)}
+.product .media{position:relative;padding-top:62%;background:#eef5ef}
+.product img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.meta{padding:1rem;display:flex;flex-direction:column;gap:0.4rem}
+.meta h3{margin:0;font-size:1.05rem;color:#203027}
+.meta .desc{font-size:0.88rem;color:var(--muted)}
+.meta .row{display:flex;justify-content:space-between;align-items:center;margin-top:0.6rem}
+.price{font-weight:600;color:#15331f}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(12,18,12,0.45);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:50;}
+.modal{width:100%;max-width:920px;background:var(--card);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 380px}
+.modal .m-media{min-height:320px;background:#f6faf5}
+.modal .m-body{padding:1.25rem}
+.close{position:absolute;right:12px;top:12px;border-radius:10px}
+
+/* footer */
+footer{margin-top:2rem;padding:2rem;border-radius:12px;background:linear-gradient(90deg,rgba(185,215,199,0.15),rgba(246,217,166,0.08));display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.links{display:flex;gap:1rem}
+
+/* responsive */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .modal{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .brand h1.title{font-size:1.05rem}
+}
+
+/* tiny accessibility focus */
+.btn:focus,.cta:focus,.product:focus{outline:3px solid rgba(34,70,50,0.12)}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">Sh</div>
+        <div>
+          <h1 class="title">Shizen</h1>
+          <p class="subtitle">A moda que nasce do Sol — sustentabilidade e bem-estar</p>
+        </div>
+      </div><nav class="actions">
+    <button class="btn ghost" id="btn-wishlist" title="Favoritos"><i class="fa-regular fa-heart icon"></i></button>
+    <button class="btn" id="btn-cart" title="Carrinho"><i class="fa-solid fa-bag-shopping icon"></i></button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <h2>Conforto minimalista. Matéria-prima consciente.</h2>
+    <p class="lead">Peças atemporais desenhadas para quem busca conexão com a natureza, conforto e respeito ao planeta. Produção local e materiais orgânicos.</p>
+    <div class="cta-row">
+      <button class="cta primary" id="explore">Explorar coleção</button>
+      <button class="cta secondary" id="about">Nossa missão</button>
+    </div>
+
+    <div style="margin-top:1rem;display:flex;gap:1rem;align-items:center">
+      <div style="display:flex;gap:0.6rem;align-items:center">
+        <i class="fa-solid fa-seedling" style="font-size:1.05rem;color:var(--accent)"></i>
+        <div style="font-size:0.9rem;color:var(--muted);">Material orgânico</div>
+      </div>
+      <div style="display:flex;gap:0.6rem;align-items:center">
+        <i class="fa-solid fa-sparkles" style="font-size:1.05rem;color:var(--accent-2)"></i>
+        <div style="font-size:0.9rem;color:var(--muted);">Produção local</div>
+      </div>
+    </div>
+  </div>
+
+  <aside>
+    <div style="background:var(--card);padding:1rem;border-radius:12px;box-shadow:0 8px 20px rgba(16,24,10,0.04)">
+      <h3 style="margin:0 0 0.6rem">VOCÊ PROCURA</h3>
+      <div class="controls">
+        <div class="search" role="search">
+          <i class="fa-solid fa-magnifying-glass" style="color:var(--muted)"></i>
+          <input id="searchInput" placeholder="Buscar por peça, material ou cor" aria-label="buscar" />
+        </div>
+        <select id="filterMaterial" class="select" aria-label="Filtrar por material">
+          <option value="">Todos os materiais</option>
+          <option value="algodao">Algodão orgânico</option>
+          <option value="linho">Linho</option>
+          <option value="bambu">Bambu</option>
+        </select>
+      </div>
+
+      <div style="margin-top:0.8rem;display:flex;gap:0.5rem;flex-wrap:wrap">
+        <button class="btn" data-sort="popular">Mais populares</button>
+        <button class="btn" data-sort="price-asc">Preço ↑</button>
+        <button class="btn" data-sort="price-desc">Preço ↓</button>
+      </div>
+    </div>
+
+    <div style="margin-top:1rem;background:linear-gradient(90deg,rgba(185,215,199,0.12),rgba(246,217,166,0.08));padding:1rem;border-radius:12px">
+      <h4 style="margin:0 0 0.6rem">Newsletter</h4>
+      <p style="margin:0;color:var(--muted)">Receba novidades e drops sustentáveis.</p>
+      <div style="margin-top:0.6rem;display:flex;gap:0.5rem">
+        <input id="email" placeholder="seu@email.com" style="flex:1;padding:0.6rem;border-radius:8px;border:0" />
+        <button class="btn" id="subscribe">OK</button>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<main>
+  <section>
+    <h3 style="margin:0 0 0.6rem">Coleção — Verão Natural</h3>
+    <p style="margin:0 0 1rem;color:var(--muted)">Peças selecionadas com foco em textura, durabilidade e adequação ao clima.</p>
+
+    <div id="products" class="grid"></div>
+
+    <!-- template for no results -->
+    <div id="noResults" style="display:none;margin-top:1rem;padding:1rem;background:var(--card);border-radius:12px">Nenhum produto encontrado.</div>
+  </section>
+
+  <section id="aboutSection" style="margin-top:1.8rem;display:none">
+    <div style="background:var(--card);padding:1.25rem;border-radius:12px;display:flex;gap:1rem;align-items:center">
+      <div style="flex:1">
+        <h3>Sobre a Shizen</h3>
+        <p style="color:var(--muted)">Shizen nasceu da vontade de criar roupas que respeitem o ritmo natural do corpo e do planeta. Utilizamos algodão orgânico, linho certificado e processos que reduzem desperdício e consumo de água. Trabalhamos com pequenos ateliês locais e oferecemos reparos para aumentar a longevidade das peças.</p>
+        <ul style="color:var(--muted)">
+          <li>Transparência na cadeia produtiva</li>
+          <li>Embalagens 100% recicláveis</li>
+          <li>Programa de reciclagem — devolva peças antigas</li>
+        </ul>
+      </div>
+      <div style="width:240px;height:160px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#213226;font-weight:700">Sustentabilidade</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <strong>Shizen</strong>
+    <div style="color:var(--muted)">A moda que nasce do Sol</div>
+  </div>
+  <div class="links">
+    <a class="btn ghost" href="#aboutSection">Missão</a>
+    <a class="btn ghost" href="#">Contato</a>
+    <a class="btn ghost" href="#">Loja Física</a>
+  </div>
+</footer>
+
+  </div>  <!-- modal -->  <div id="modalRoot"></div>  <script>
+    /* sample product data */
+    const PRODUCTS = [
+      {id:1,title:'Camisa Shizen 2k25',price:45.0,material:'linho',color:'verde-oliva',desc:'Linho leve, respirável. Corte reto e acabamento manual.',img:'assets/2k25.png'},
+      {id:2,title:'Camisa Shizen 2k24',price:45.0,material:'algodao',color:'verde-oliva',desc:'Algodão penteado orgânico, toque suave. Básico atemporal.',img:'assets/2k24.png'},
+      {id:3,title:'Moletom Shizen 2k25',price:149.9,material:'algodão',color:'verde-oliva',desc:'Fibra de algodão com controle térmico e secagem rápida.',img:'assets/moletom.png'}
+    ];
+
+    const productsEl = document.getElementById('products');
+    const searchInput = document.getElementById('searchInput');
+    const filterMaterial = document.getElementById('filterMaterial');
+    const noResults = document.getElementById('noResults');
+
+    function formatPrice(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+
+    function renderProducts(list){
+      productsEl.innerHTML='';
+      if(!list.length){ noResults.style.display='block'; return } else { noResults.style.display='none' }
+      list.forEach(p=>{
+        const card = document.createElement('article'); card.className='product';
+        card.innerHTML = `
+          <div class="media"><img src="${p.img}" alt="${p.title}"></div>
+          <div class="meta">
+            <h3>${p.title}</h3>
+            <div class="desc">${p.material} • ${p.color}</div>
+            <div class="row">
+              <div class="price">${formatPrice(p.price)}</div>
+              <div style="display:flex;gap:0.5rem">
+                <button class="btn" data-id="${p.id}" aria-label="Ver detalhes"><i class="fa-regular fa-eye"></i></button>
+                <button class="btn" data-wishlist="${p.id}" aria-label="Favoritar"><i class="fa-regular fa-heart"></i></button>
+              </div>
+            </div>
+          </div>
+        `;
+        productsEl.appendChild(card);
+      })
+    }
+
+    function openModal(product){
+      const root = document.getElementById('modalRoot');
+      root.innerHTML = `
+        <div class="modal-backdrop" role="dialog" aria-modal="true">
+          <div class="modal">
+            <div class="m-media"><img src="${product.img}" alt="${product.title}" style="width:100%;height:100%;object-fit:cover"></div>
+            <div class="m-body">
+              <button class="btn close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+              <h2 style="margin-top:0">${product.title}</h2>
+              <p style="color:var(--muted)">${product.material} • ${product.color}</p>
+              <p style="margin-top:1rem">${product.desc}</p>
+              <div style="margin-top:1rem;font-weight:700">${formatPrice(product.price)}</div>
+              <div style="margin-top:1rem;display:flex;gap:0.5rem">
+                <button class="cta primary" id="buyNow">Comprar</button>
+                <button class="cta secondary" id="addCart">Adicionar ao carrinho</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('closeModal').addEventListener('click',()=>root.innerHTML='');
+      document.querySelector('.modal-backdrop').addEventListener('click',(e)=>{ if(e.target.classList.contains('modal-backdrop')) root.innerHTML='' });
+    }
+
+    // initial render
+    renderProducts(PRODUCTS);
+
+    // delegate clicks for product detail / wishlist
+    productsEl.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button'); if(!btn) return;
+      const id = btn.dataset.id || btn.dataset.wishlist; const product = PRODUCTS.find(p=>p.id==id);
+      if(btn.dataset.id) openModal(product);
+      if(btn.dataset.wishlist) alert(`Adicionado aos favoritos: ${product.title}`);
+    })
+
+    // search & filter
+    function applyFilters(){
+      const q = (searchInput.value||'').toLowerCase().trim();
+      const mat = filterMaterial.value;
+      let list = PRODUCTS.filter(p => {
+        const okQ = !q || (p.title+p.desc+p.material+p.color).toLowerCase().includes(q);
+        const okM = !mat || p.material === mat;
+        return okQ && okM;
+      });
+      renderProducts(list);
+    }
+    searchInput.addEventListener('input', ()=>applyFilters());
+    filterMaterial.addEventListener('change', ()=>applyFilters());
+
+    // sort buttons
+    document.querySelectorAll('[data-sort]').forEach(btn => {
+      btn.addEventListener('click', ()=>{
+        const key = btn.dataset.sort;
+        let list = [...PRODUCTS];
+        if(key==='price-asc') list.sort((a,b)=>a.price-b.price);
+        if(key==='price-desc') list.sort((a,b)=>b.price-a.price);
+        if(key==='popular') list = PRODUCTS; // placeholder
+        renderProducts(list);
+      })
+    })
+
+    // explore & about smooth scroll
+    document.getElementById('explore').addEventListener('click', ()=>{ window.scrollTo({top:document.getElementById('products').offsetTop-40,behavior:'smooth'}) });
+    document.getElementById('about').addEventListener('click', ()=>{ document.getElementById('aboutSection').style.display='block'; document.getElementById('aboutSection').scrollIntoView({behavior:'smooth'}) });
+
+    // newsletter subscribe (mock)
+    document.getElementById('subscribe').addEventListener('click', ()=>{
+      const em = document.getElementById('email').value.trim();
+      if(!em || !em.includes('@')) return alert('Digite um e-mail válido');
+      alert('Obrigado! Você foi inscrito — ' + em);
+      document.getElementById('email').value='';
+    })
+
+    // simple accessibility: focus first product button via keyboard
+    document.addEventListener('keydown', (e)=>{ if(e.key==='/' ){ e.preventDefault(); searchInput.focus(); } });
+  </script></body>
+</html>
